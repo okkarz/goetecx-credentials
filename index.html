@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoeTecX Credentials — encrypted infrastructure credentials for macOS</title>
+<meta name="description" content="A local-first macOS app that keeps infrastructure credentials in an encrypted vault and backs it up to your own Google Drive.">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="glow glow-a"></div>
+<div class="glow glow-b"></div>
+
+<header class="nav">
+  <a class="brand" href="index.html">
+    <img src="assets/icon.png" alt="" width="40" height="40">
+    <span>GoeTecX <em>Credentials</em></span>
+  </a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#privacy">Privacy</a>
+    <a href="privacy.html">Privacy policy</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">macOS app · local-first</p>
+    <h1>Infrastructure,<br>remembered.</h1>
+    <p class="lede">
+      A calm, encrypted home for every server, credential and dependency — organised
+      by project and environment, backed up to your own Google Drive.
+    </p>
+    <div class="cta">
+      <span class="pill">macOS 12+</span>
+      <span class="pill">AES-256-GCM vault</span>
+      <span class="pill">No backend</span>
+    </div>
+  </section>
+
+  <section class="cards">
+    <article>
+      <h2>Projects and environments</h2>
+      <p>Separate Production, UAT and Development access at a glance, instead of
+      scattering hosts across notebooks.</p>
+    </article>
+    <article>
+      <h2>Relationships, not just hosts</h2>
+      <p>See which API depends on which database, cache or bastion, and open a
+      filtered dependency map for any server.</p>
+    </article>
+    <article>
+      <h2>Encrypted before it leaves</h2>
+      <p>The vault is sealed on your Mac with AES-256-GCM and a passphrase-derived key.
+      Google stores ciphertext only.</p>
+    </article>
+    <article>
+      <h2>Your own Google Drive</h2>
+      <p>No dedicated backend. One encrypted backup file lives in the app's hidden
+      app-data folder, in the account you choose.</p>
+    </article>
+  </section>
+
+  <section id="how" class="how">
+    <h2>How backup works</h2>
+    <ol>
+      <li>The app creates one file, <code>goetecx-vault.json</code>, in the hidden
+        <code>appDataFolder</code> of your Google Drive.</li>
+      <li>It asks for a single permission:
+        <code>https://www.googleapis.com/auth/drive.appdata</code>. That permission
+        reaches only the app's own folder — it cannot list or open any other Drive
+        file.</li>
+      <li>Every byte in that file is already encrypted on your Mac. Google never sees
+        a password, private key or server name.</li>
+      <li>On a new Mac, sign in with the same Google account and enter the same vault
+        passphrase. The backup is found automatically.</li>
+    </ol>
+    <p class="note">
+      The app cannot read email, contacts, calendars or other Drive files. It does not
+      store data on any server operated by us.
+    </p>
+  </section>
+
+  <section id="privacy" class="privacy">
+    <h2>Privacy</h2>
+    <p>
+      Sign-in uses Google OAuth. The app receives your Google account name, email
+      address and profile picture so it can show which account is connected. It never
+      uses Google sign-in as an encryption key.
+    </p>
+    <p>
+      <a class="link" href="privacy.html">Read the full privacy policy →</a>
+    </p>
+  </section>
+</main>
+
+<footer>
+  <span>© <span id="year">2026</span> GoeTecX</span>
+  <span>
+    <a href="privacy.html">Privacy policy</a>
+    <a href="mailto:okkarz@gmail.com">okkarz@gmail.com</a>
+  </span>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

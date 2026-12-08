@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy — GoeTecX Credentials</title>
+<meta name="description" content="How GoeTecX Credentials handles your data, including Google Drive backup and Google user data.">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="glow glow-a"></div>
+
+<header class="nav">
+  <a class="brand" href="index.html">
+    <img src="assets/icon.png" alt="" width="40" height="40">
+    <span>GoeTecX <em>Credentials</em></span>
+  </a>
+  <nav><a href="index.html">Home</a></nav>
+</header>
+
+<main class="doc">
+  <h1>Privacy policy</h1>
+  <p class="muted">Last updated: 8 December 2026</p>
+
+  <p>
+    GoeTecX Credentials is a macOS desktop application. It is local-first: your vault
+    lives on your Mac, and the optional cloud backup goes to your own Google Drive.
+    We do not operate a backend that stores your data.
+  </p>
+
+  <h2>What the app stores on your Mac</h2>
+  <ul>
+    <li><strong>Encrypted vault</strong> — projects, environments, servers, credentials
+      and relationships, sealed with AES-256-GCM. The key is derived from your
+      passphrase with PBKDF2-HMAC-SHA256 (210,000 rounds).</li>
+    <li><strong>Settings</strong> — theme, auto-lock timeout, workspace name and the
+      Google account name, email address and profile picture shown in the app.</li>
+    <li><strong>Google refresh token</strong> — only if you connect Google, encrypted
+      with the vault key.</li>
+  </ul>
+
+  <h2>Google user data</h2>
+  <p>If you choose to connect Google, the app requests:</p>
+  <ul>
+    <li><code>https://www.googleapis.com/auth/drive.appdata</code> — create, read and
+      replace <strong>one backup file inside the app's own hidden app-data folder</strong>.</li>
+    <li><code>email</code>, <code>profile</code> — display the connected account.</li>
+  </ul>
+  <p>
+    The app cannot list, open, modify or delete any other file in your Google Drive.
+    It does not request Gmail, Calendar, Contacts or Photos access. The backup file is
+    opaque ciphertext: Google stores it, but cannot read its contents.
+  </p>
+
+  <h2>Google API Services User Data Policy</h2>
+  <p>
+    GoeTecX Credentials' use and transfer of information received from Google APIs
+    adheres to the
+    <a class="link" href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+    including the Limited Use requirements. Specifically:
+  </p>
+  <ul>
+    <li>Google user data is used only to provide the backup and restore feature you
+      explicitly requested.</li>
+    <li>Data is not sold, rented or transferred to third parties.</li>
+    <li>Data is not used for advertising, profiling or creditworthiness.</li>
+    <li>No human reads your vault. There is no server component, so we have no access
+      to it.</li>
+    <li>Data is not used to train machine-learning models.</li>
+  </ul>
+
+  <h2>Where data goes</h2>
+  <ul>
+    <li><strong>To Google</strong> — only HTTPS calls to the Drive API for the OAuth
+      flow and the backup file, from your Mac.</li>
+    <li><strong>To SSH/SFTP/RDP hosts you configure</strong> — connections you start
+      yourself, using credentials you stored.</li>
+    <li><strong>Nowhere else</strong> — no analytics, no crash reporting, no ads, no
+      telemetry.</li>
+  </ul>
+
+  <h2>Retention and deletion</h2>
+  <ul>
+    <li>Delete the vault in the app: <em>Settings → Reset this device</em>.</li>
+    <li>Delete the cloud backup: use <em>Disconnect</em> and remove the app's access,
+      or remove GoeTecX Credentials at
+      <a class="link" href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>
+      and delete the hidden backup through Google Drive support tooling.</li>
+    <li>Revoking access at Google stops all future access immediately.</li>
+  </ul>
+
+  <h2>Security</h2>
+  <p>
+    The vault is encrypted at rest and decrypted only in memory while unlocked. There
+    is no passphrase reset: a lost passphrase means a lost vault. Copied secrets are
+    cleared from the clipboard after 45 seconds.
+  </p>
+
+  <h2>Children</h2>
+  <p>The app is a professional tool and is not directed at children under 13.</p>
+
+  <h2>Changes</h2>
+  <p>
+    Material changes to this policy will be published on this page with a new
+    "last updated" date.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions or deletion requests:
+    <a class="link" href="mailto:okkarz@gmail.com">okkarz@gmail.com</a>
+  </p>
+</main>
+
+<footer>
+  <span>© <span id="year">2026</span> GoeTecX</span>
+  <span><a href="index.html">Home</a></span>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
